@@ -23,6 +23,10 @@ import type { MetaFunction } from 'react-router';
 import emailjs from '@emailjs/browser';
 
 export const meta: MetaFunction = ({ location }) => {
+    const normalizedPath =
+        location.pathname.length > 1 && location.pathname.endsWith('/')
+            ? location.pathname.slice(0, -1)
+            : location.pathname;
     return [
         { title: "Tuân thủ CBAM cho Thép Việt Nam | Tiết kiệm €2-3M phí Carbon mỗi năm" },
         { name: "description", content: "Bạn đang lo lắng về thuế Carbon EU? Giảm 20-40% phát thải và tiết kiệm 7-15% nhiên liệu với giải pháp Zero CAPEX. Đã chứng minh tại Thép Shengli. Đánh giá ROI miễn phí ngay." },
@@ -30,8 +34,8 @@ export const meta: MetaFunction = ({ location }) => {
         { property: "og:description", content: "Giảm chi phí CBAM 20-40% + Tiết kiệm nhiên liệu 7-15%. Không cần vốn đầu tư ban đầu." },
         { property: "og:image", content: "https://www.ecoreheating.com/images/vietnam-steel-og.jpg" },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: `https://www.ecoreheating.com${location.pathname}` },
-        { tagName: "link", rel: "canonical", href: `https://www.ecoreheating.com${location.pathname}` },
+        { property: "og:url", content: `https://www.ecoreheating.com${normalizedPath}` },
+        { tagName: "link", rel: "canonical", href: `https://www.ecoreheating.com${normalizedPath}` },
     ];
 };
 

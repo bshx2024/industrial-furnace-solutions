@@ -18,7 +18,11 @@ export const meta: MetaFunction = ({ location }) => {
     else if (location.pathname.startsWith('/pt-br')) lang = 'pt-br';
 
     const t = translations[lang as keyof typeof translations] || translations.en;
-    const pageUrl = `https://www.ecoreheating.com${location.pathname === '/' ? '' : location.pathname}`;
+    const normalizedPath =
+        location.pathname.length > 1 && location.pathname.endsWith('/')
+            ? location.pathname.slice(0, -1)
+            : location.pathname;
+    const pageUrl = `https://www.ecoreheating.com${normalizedPath === '/' ? '' : normalizedPath}`;
     const title = `${t['seo.home.title']} | EcoReheating`;
     const description = t['seo.home.desc'];
     const imageUrl = "https://www.ecoreheating.com/hero-bg.png";

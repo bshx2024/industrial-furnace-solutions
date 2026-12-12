@@ -116,7 +116,9 @@ export async function loader({ request }: LoaderFunctionArgs) {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "public, max-age=3600", // Cache 1 hour
+      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+      "CDN-Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+      "Vercel-CDN-Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
     },
   });
 }

@@ -109,6 +109,10 @@ const Header: React.FC = () => {
 
 
   const currentLanguage = languages.find(lang => lang.code === language) || languages[0];
+  const currentPathname =
+    location.pathname.length > 1 && location.pathname.endsWith('/')
+      ? location.pathname.slice(0, -1)
+      : location.pathname;
 
 
 
@@ -116,7 +120,7 @@ const Header: React.FC = () => {
 
     <header
 
-      className={`fixed w-full z-50 transition-all duration-300 ${isScrolled || location.pathname !== '/' ? 'bg-industrial-900 shadow-lg py-3' : 'bg-transparent py-5'
+      className={`fixed w-full z-50 transition-all duration-300 ${isScrolled || currentPathname !== '/' ? 'bg-industrial-900 shadow-lg py-3' : 'bg-transparent py-5'
 
         }`}
 
@@ -161,7 +165,7 @@ const Header: React.FC = () => {
             <div key={link.name} className="relative group/nav">
               <Link
                 to={link.href}
-                className={`text-sm font-semibold transition-colors uppercase tracking-wide flex items-center gap-1 ${location.pathname === link.href ? 'text-furnace-500' : 'text-gray-300 hover:text-furnace-500'
+                className={`text-sm font-semibold transition-colors uppercase tracking-wide flex items-center gap-1 ${currentPathname === link.href ? 'text-furnace-500' : 'text-gray-300 hover:text-furnace-500'
                   }`}
               >
                 {link.name}
@@ -294,7 +298,7 @@ const Header: React.FC = () => {
                 <Link
                   to={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`font-semibold uppercase tracking-wide flex items-center justify-between ${location.pathname === link.href ? 'text-furnace-500' : 'text-gray-300 hover:text-furnace-500'
+                  className={`font-semibold uppercase tracking-wide flex items-center justify-between ${currentPathname === link.href ? 'text-furnace-500' : 'text-gray-300 hover:text-furnace-500'
                     }`}
                 >
                   {link.name}

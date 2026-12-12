@@ -1,0 +1,88 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/pt-br",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt-br/:path*",
+      "destination": "/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/vi/case-studies",
+      "destination": "/vi",
+      "statusCode": 301
+    },
+    {
+      "source": "/vi/furnaces/walking-beam-reheating-furnace",
+      "destination": "/vi",
+      "statusCode": 301
+    },
+    {
+      "source": "/vi/blog/evn-decision-963-reheating-furnace-load-shifting",
+      "destination": "/vi/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/id/about",
+      "destination": "/id",
+      "statusCode": 301
+    },
+    {
+      "source": "/id/hero-cases",
+      "destination": "/id",
+      "statusCode": 301
+    },
+    {
+      "source": "/id/case-studies",
+      "destination": "/id",
+      "statusCode": 301
+    },
+    {
+      "source": "/id/calculators/reheating-furnace-heat-balance",
+      "destination": "/id/calculators",
+      "statusCode": 301
+    },
+    {
+      "source": "/id/furnaces/walking-beam-reheating-furnace",
+      "destination": "/id/optimization/furnace-efficiency-upgrades",
+      "statusCode": 301
+    },
+    {
+      "source": "/id/resources/reheating-furnace-shutdown-maintenance-checklist",
+      "destination": "/id/calculators",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "public, s-maxage=86400, stale-while-revalidate=604800"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "public, s-maxage=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ]
+}

@@ -22,58 +22,66 @@ export interface Post {
 export interface PostListItem extends Omit<Post, "content"> { }
 
 const BLOG_PATH = path.join(process.cwd(), "content/blog");
+const IS_PROD = process.env.NODE_ENV === "production";
 
-export async function getAllPosts(lang: string): Promise<PostListItem[]> {
-    const langPath = path.join(BLOG_PATH, lang);
+interface LangCache {
+    list: PostListItem[];
+    bySlug: Map<string, Post>;
+}
 
-    if (!fs.existsSync(langPath)) {
-        return [];
+const langCache = new Map<string, LangCache>();
+
+function loadLangCache(lang: string): LangCache {
+    if (IS_PROD) {
+        const cached = langCache.get(lang);
+        if (cached) return cached;
     }
 
-    const files = fs.readdirSync(langPath).filter((file) => file.endsWith(".mdx") || file.endsWith(".md"));
+    const langPath = path.join(BLOG_PATH, lang);
+    const bySlug = new Map<string, Post>();
+    const list: PostListItem[] = [];
 
-    const posts = files.map((file) => {
-        const fullPath = path.join(langPath, file);
-        const fileContent = fs.readFileSync(fullPath, "utf-8");
-        const { data, content } = matter(fileContent);
-        const stats = readingTime(content);
+    if (fs.existsSync(langPath)) {
+        const files = fs
+            .readdirSync(langPath)
+            .filter((file) => file.endsWith(".mdx") || file.endsWith(".md"));
 
-        return {
-            ...(data as any),
-            slug: (data.slug || file.replace(/\.mdx?$/, "")) as string,
-            lang,
-            readingTime: stats.text,
-        } as PostListItem;
-    });
+        for (const file of files) {
+            const fullPath = path.join(langPath, file);
+            const fileContent = fs.readFileSync(fullPath, "utf-8");
+            const { data, content } = matter(fileContent);
+            const stats = readingTime(content);
+            const slug = (data.slug || file.replace(/\.mdx?$/, "")) as string;
 
-    return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+            const listItem = {
+                ...(data as any),
+                slug,
+                lang,
+                readingTime: stats.text,
+            } as PostListItem;
+
+            list.push(listItem);
+            bySlug.set(slug, { ...listItem, content });
+        }
+
+        list.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    }
+
+    const entry: LangCache = { list, bySlug };
+    if (IS_PROD) {
+        langCache.set(lang, entry);
+    }
+    return entry;
+}
+
+export async function getAllPosts(lang: string): Promise<PostListItem[]> {
+    return loadLangCache(lang).list;
 }
 
 export async function getPostBySlug(slug: string, lang: string): Promise<Post | null> {
-    const langPath = path.join(BLOG_PATH, lang);
-    let fullPath = path.join(langPath, `${slug}.mdx`);
-
-    if (!fs.existsSync(fullPath)) {
-        fullPath = path.join(langPath, `${slug}.md`);
-        if (!fs.existsSync(fullPath)) {
-            return null;
-        }
-    }
-
-    const fileContent = fs.readFileSync(fullPath, "utf-8");
-    const { data, content } = matter(fileContent);
-    const stats = readingTime(content);
-
-    return {
-        ...(data as any),
-        slug,
-        lang,
-        readingTime: stats.text,
-        content,
-    } as Post;
+    return loadLangCache(lang).bySlug.get(slug) ?? null;
 }
 
 export function postExists(slug: string, lang: string): boolean {
-    const langPath = path.join(BLOG_PATH, lang);
-    return fs.existsSync(path.join(langPath, `${slug}.mdx`)) || fs.existsSync(path.join(langPath, `${slug}.md`));
+    return loadLangCache(lang).bySlug.has(slug);
 }

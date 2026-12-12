@@ -29,22 +29,26 @@ const redirectMap: Record<string, string> = {
   "/id/resources/reheating-furnace-shutdown-maintenance-checklist": "/id/calculators",
 };
 
+const REDIRECT_HEADERS = {
+  "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+};
+
 export async function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const pathname = url.pathname.replace(/\/$/, "");
   
   if (redirectMap[pathname]) {
-    return redirect(redirectMap[pathname], 301);
+    return redirect(redirectMap[pathname], { status: 301, headers: REDIRECT_HEADERS });
   }
 
   // Any other pt-br path
   if (pathname.startsWith("/pt-br")) {
     const fallback = pathname.replace(/^\/pt-br/, "") || "/";
-    return redirect(fallback, 301);
+    return redirect(fallback, { status: 301, headers: REDIRECT_HEADERS });
   }
 
   // Fallback
-  return redirect("/", 301);
+  return redirect("/", { status: 301, headers: REDIRECT_HEADERS });
 }
 
 export default function RedirectRoute() {

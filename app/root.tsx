@@ -16,13 +16,27 @@ import { postExists } from "./utils/blog.server";
 
 export async function loader({ request }: LoaderFunctionArgs) {
     const url = new URL(request.url);
-    const { pathname, search, hash } = url;
-    
+    const { search, hash } = url;
+    const isPrerender = request.headers.get("X-React-Router-Prerender") === "yes";
+    const rawPathname = url.pathname;
+
     // Global 301 Permanent Redirect for Trailing Slashes (Prevents duplicate URLs in Google Search Console)
-    if (pathname.endsWith("/") && pathname !== "/") {
-        const cleanPath = pathname.slice(0, -1);
-        return redirect(`${cleanPath}${search}${hash}`, 301);
+    // During build-time prerendering, React Router requests paths with a trailing slash and
+    // sets X-React-Router-Prerender: yes — normalize instead of redirecting so static HTML is generated cleanly.
+    if (!isPrerender && rawPathname.endsWith("/") && rawPathname !== "/") {
+        const redirectPath = rawPathname.slice(0, -1);
+        return redirect(`${redirectPath}${search}${hash}`, {
+            status: 301,
+            headers: {
+                "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+            },
+        });
     }
+
+    const pathname =
+        rawPathname.length > 1 && rawPathname.endsWith("/")
+            ? rawPathname.slice(0, -1)
+            : rawPathname;
     
     let lang = "en";
     if (pathname.startsWith("/vi")) lang = "vi";
