@@ -1,0 +1,39 @@
+# Cloudflare Pages redirects for ecoreheating.com
+# Strict parity with vercel.json (301 permanent redirects).
+# Static rules MUST stay above dynamic wildcard rules (/pt-br/*).
+#
+# NOTE: Do NOT add a generic trailing-slash stripping rule (e.g. /*/ /:splat 301)
+# here! When deploying build/client directly (<route>/index.html), Cloudflare Pages
+# natively returns 308 from /route -> /route/, so a generic strip rule causes an
+# infinite redirect loop (ERR_TOO_MANY_REDIRECTS).
+# Use `npm run build:cfpages` (output: dist-cfpages) to flatten <route>/index.html
+# to <route>.html and append loop-free 301 trailing-slash rules automatically.
+
+# Portuguese (Brazil) phase-out -> English equivalents
+/pt-br / 301
+/pt-br/ / 301
+
+# Vietnamese pruned zero-impression URLs -> active Vietnamese hubs
+/vi/case-studies /vi 301
+/vi/case-studies/ /vi 301
+/vi/furnaces/walking-beam-reheating-furnace /vi 301
+/vi/furnaces/walking-beam-reheating-furnace/ /vi 301
+/vi/blog/evn-decision-963-reheating-furnace-load-shifting /vi/blog 301
+/vi/blog/evn-decision-963-reheating-furnace-load-shifting/ /vi/blog 301
+
+# Indonesian pruned zero-impression URLs -> active Indonesian hubs
+/id/about /id 301
+/id/about/ /id 301
+/id/hero-cases /id 301
+/id/hero-cases/ /id 301
+/id/case-studies /id 301
+/id/case-studies/ /id 301
+/id/calculators/reheating-furnace-heat-balance /id/calculators 301
+/id/calculators/reheating-furnace-heat-balance/ /id/calculators 301
+/id/furnaces/walking-beam-reheating-furnace /id/optimization/furnace-efficiency-upgrades 301
+/id/furnaces/walking-beam-reheating-furnace/ /id/optimization/furnace-efficiency-upgrades 301
+/id/resources/reheating-furnace-shutdown-maintenance-checklist /id/calculators 301
+/id/resources/reheating-furnace-shutdown-maintenance-checklist/ /id/calculators 301
+
+# Wildcard fallback for any remaining /pt-br/* paths
+/pt-br/* /:splat 301
