@@ -1,0 +1,28 @@
+# Cloudflare Pages headers for ecoreheating.com
+# Parity with vercel.json and app/entry.server.tsx.
+#
+# IMPORTANT: Do NOT set long Cache-Control / s-maxage on /*!
+# Cloudflare Pages attaches matching _headers rules to 404 responses too.
+# Per-route HTML Cache-Control rules are appended to dist-cfpages/_headers
+# by scripts/prepare-cfpages.mjs (staying well under the 100-rule limit).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/404.html
+  Cache-Control: no-store
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
+  CDN-Cache-Control: public, s-maxage=86400, stale-while-revalidate=604800
+
+/robots.txt
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
+  CDN-Cache-Control: public, s-maxage=86400, stale-while-revalidate=604800
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

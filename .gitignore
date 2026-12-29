@@ -43,6 +43,7 @@ dist-ssr
 .agent/
 
 build
+dist-cfpages
 .vite-react-ssg-temp
 
 # Google Search Console Raw Data
